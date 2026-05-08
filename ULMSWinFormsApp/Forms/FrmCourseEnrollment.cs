@@ -11,6 +11,9 @@ namespace ULMSWinFormsApp.Forms
 {
     public partial class FrmCourseEnrollment : Form
     {
+        // Store enrollments to check for duplicates
+        private List<Enrollment> enrollments = new List<Enrollment>();
+
         public FrmCourseEnrollment()
         {
             InitializeComponent();
@@ -18,14 +21,38 @@ namespace ULMSWinFormsApp.Forms
 
         private void btnEnroll_Click(object sender, EventArgs e)
         {
-            // Intentional weak business-rule validation for testing purposes
+            // Fix 1: Empty field validation
+            if (string.IsNullOrWhiteSpace(txtEnrollStudentId.Text) ||
+                string.IsNullOrWhiteSpace(txtEnrollStudentName.Text) ||
+                cmbCourse.SelectedIndex == -1 ||
+                cmbSemester.SelectedIndex == -1)
+            {
+                MessageBox.Show("Please fill in all fields and select a course and semester.");
+                return;
+            }
+
+            string studentId = txtEnrollStudentId.Text.Trim();
+            string courseName = cmbCourse.Text;
+
+            // Fix 2: Duplicate enrollment check
+            foreach (Enrollment existing in enrollments)
+            {
+                if (existing.StudentId == studentId && existing.CourseName == courseName)
+                {
+                    MessageBox.Show("This student is already enrolled in this course.");
+                    return;
+                }
+            }
+
             Enrollment enrollment = new Enrollment
             {
-                StudentId = txtEnrollStudentId.Text,
-                StudentName = txtEnrollStudentName.Text,
-                CourseName = cmbCourse.Text,
+                StudentId = studentId,
+                StudentName = txtEnrollStudentName.Text.Trim(),
+                CourseName = courseName,
                 Semester = cmbSemester.Text
             };
+
+            enrollments.Add(enrollment);
 
             txtEnrollmentOutput.Text =
                 "Enrollment completed successfully!" + Environment.NewLine +
@@ -50,7 +77,9 @@ namespace ULMSWinFormsApp.Forms
             this.Close();
         }
 
+        private void FrmCourseEnrollment_Load(object sender, EventArgs e)
+        {
 
-
+        }
     }
 }

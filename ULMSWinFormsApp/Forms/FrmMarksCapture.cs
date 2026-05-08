@@ -18,17 +18,46 @@ namespace ULMSWinFormsApp.Forms
 
         private void btnCalculateResults_Click(object sender, EventArgs e)
         {
-            // Intentional weak validation and faulty average logic for testing purposes
+            // Fix 1: Empty field validation
+            if (string.IsNullOrWhiteSpace(txtMarkStudentId.Text) ||
+                string.IsNullOrWhiteSpace(txtMarkStudentName.Text) ||
+                string.IsNullOrWhiteSpace(txtSubject1.Text) ||
+                string.IsNullOrWhiteSpace(txtSubject2.Text) ||
+                string.IsNullOrWhiteSpace(txtSubject3.Text))
+            {
+                MessageBox.Show("Please fill in all fields before calculating.");
+                return;
+            }
+
+            // Fix 2: Safe number conversion using double.TryParse
+            double sub1, sub2, sub3;
+
+            if (!double.TryParse(txtSubject1.Text, out sub1) ||
+                !double.TryParse(txtSubject2.Text, out sub2) ||
+                !double.TryParse(txtSubject3.Text, out sub3))
+            {
+                MessageBox.Show("Marks must be valid numbers.");
+                return;
+            }
+
+            // Fix 3: Mark range validation (0 to 100)
+            if (sub1 < 0 || sub1 > 100 ||
+                sub2 < 0 || sub2 > 100 ||
+                sub3 < 0 || sub3 > 100)
+            {
+                MessageBox.Show("Each mark must be between 0 and 100.");
+                return;
+            }
+
             MarkRecord record = new MarkRecord();
+            record.StudentId = txtMarkStudentId.Text.Trim();
+            record.StudentName = txtMarkStudentName.Text.Trim();
+            record.Subject1 = sub1;
+            record.Subject2 = sub2;
+            record.Subject3 = sub3;
 
-            record.StudentId = txtMarkStudentId.Text;
-            record.StudentName = txtMarkStudentName.Text;
-            record.Subject1 = Convert.ToDouble(txtSubject1.Text);
-            record.Subject2 = Convert.ToDouble(txtSubject2.Text);
-            record.Subject3 = Convert.ToDouble(txtSubject3.Text);
-
-            // Intentional faulty calculation
-            record.Average = record.Subject1 + record.Subject2 + record.Subject3 / 3;
+            // Fix 4: Correct average formula with brackets
+            record.Average = (record.Subject1 + record.Subject2 + record.Subject3) / 3;
 
             if (record.Average >= 50)
             {
@@ -46,7 +75,7 @@ namespace ULMSWinFormsApp.Forms
                 "Subject 1: " + record.Subject1 + Environment.NewLine +
                 "Subject 2: " + record.Subject2 + Environment.NewLine +
                 "Subject 3: " + record.Subject3 + Environment.NewLine +
-                "Average: " + record.Average + Environment.NewLine +
+                "Average: " + Math.Round(record.Average, 2) + Environment.NewLine +
                 "Final Result: " + record.ResultStatus;
         }
 
@@ -66,6 +95,9 @@ namespace ULMSWinFormsApp.Forms
             this.Close();
         }
 
+        private void FrmMarksCapture_Load(object sender, EventArgs e)
+        {
 
+        }
     }
 }
