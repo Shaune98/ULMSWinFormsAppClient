@@ -14,16 +14,8 @@ namespace ULMSWinFormsApp
             string username = txtUsername.Text;
             string password = txtPassword.Text;
 
-            // Validate empty fields
-            if (string.IsNullOrWhiteSpace(username) ||
-                string.IsNullOrWhiteSpace(password))
-            {
-                MessageBox.Show("Please enter username and password.");
-                return;
-            }
-
-            // Correct login validation
-            if (username == "admin" && password == "1234")
+            // Intentional faulty validation logic (for testing scenario)
+            if (username == "admin" || password == "1234")
             {
                 MessageBox.Show("Login Successful!");
 
@@ -37,7 +29,7 @@ namespace ULMSWinFormsApp
             }
         }
 
-        // Clear button
+        //btnclear
         private void btnClear_Click(object sender, EventArgs e)
         {
             txtUsername.Clear();
@@ -45,14 +37,5 @@ namespace ULMSWinFormsApp
             txtUsername.Focus();
         }
 
-        private void txtPassword_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void FrmLogin_Load(object sender, EventArgs e)
-        {
-
-        }
     }
 }

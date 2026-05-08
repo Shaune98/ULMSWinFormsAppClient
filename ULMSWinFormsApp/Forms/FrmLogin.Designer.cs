@@ -68,7 +68,6 @@
             txtPassword.Size = new Size(215, 27);
             txtPassword.TabIndex = 3;
             txtPassword.UseSystemPasswordChar = true;
-            txtPassword.TextChanged += txtPassword_TextChanged;
             // 
             // btnLogin
             // 
@@ -78,7 +77,7 @@
             btnLogin.TabIndex = 4;
             btnLogin.Text = "Login";
             btnLogin.UseVisualStyleBackColor = true;
-            btnLogin.Click += btnLogin_Click;
+            btnLogin.Click += this.btnLogin_Click;
             // 
             // btnClear
             // 
@@ -102,7 +101,6 @@
             Controls.Add(label1);
             Name = "FrmLogin";
             Text = "Umoja Learning Management System - Login";
-            Load += FrmLogin_Load;
             ResumeLayout(false);
             PerformLayout();
         }
